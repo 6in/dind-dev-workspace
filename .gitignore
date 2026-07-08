@@ -1,6 +1,7 @@
 # clone した開発リポジトリ（group-x/repo-a 形式で配置。このリポジトリには含めない）
 group-*/
 
-# Claude Code のローカル設定・一時ファイル
-.claude/settings.local.json
+# Claude Code のローカル設定・一時ファイル（雛形 *.example から各自作成する）
+.claude/
+.mcp.json
 .claude-bell

@@ -31,10 +31,19 @@ sudo が必要なものはない。任意ツールが未インストールでも
 git clone https://github.com/6in/dind-dev-workspace.git ~/workspaces/dind-dev-workspace
 cd ~/workspaces/dind-dev-workspace
 
+# Claude Code の権限設定と MCP 設定を雛形から作成（内容を確認してから配置すること）
+mkdir -p .claude
+cp .claude-settings.json.example .claude/settings.json
+cp .mcp.json.example .mcp.json
+
 make up      # コンテナのビルド・起動（初回は数分かかる）
 make shell   # コンテナ内シェルに入る
 claude       # 初回のみ OAuth ログイン
 ```
+
+> `.claude/settings.json`（権限の allow/deny）と `.mcp.json`（MCP サーバー定義）は
+> clone した人の環境で自動的に効いてしまう設定のため、**リポジトリにはコミットせず**
+> 雛形（`*.example`）だけを管理している。
 
 OAuth ログインはブラウザが自動で開けないため、表示された URL をホストのブラウザで開き、
 認証コードをコンテナ側に貼り付ける。認証情報は volume に保存されるので **初回のみ**。
@@ -95,8 +104,10 @@ Go などホストに入れていない言語では言語サーバーが警告�
 │   ├── devcontainer.json        # Ubuntu 24.04 + DinD/Node/Go/aws-cli/gh/claude-code features
 │   ├── devcontainer-lock.json   # feature バージョンの固定
 │   └── scripts/set_env.sh       # gh/AWS/1Password の認証取得（未導入ツールは自動スキップ）
-├── .claude/settings.json        # Claude Code の permissions（allow/deny）
-├── .mcp.json                    # MCP サーバー定義（GitHub MCP。トークンは ${GITHUB_PAT} 参照）
+├── .claude-settings.json.example  # 権限設定の雛形 → .claude/settings.json にコピーして使う
+├── .mcp.json.example            # MCP 設定の雛形 → .mcp.json にコピーして使う
+├── .claude/settings.json        # （gitignore）Claude Code の permissions（allow/deny）
+├── .mcp.json                    # （gitignore）MCP サーバー定義（トークンは ${GITHUB_PAT} 参照）
 ├── Makefile                     # make up / claude / shell / down
 └── group-x/repo-a ...           # 開発対象リポジトリ（.gitignore 済み、各自 clone）
 ```
